@@ -97,5 +97,9 @@ export function findProject(projectList, text) {
 export function getProjectName() {
     const header = document.querySelector("h2.project-name-header");
 
-    return header.textContent;
+    if ( header.querySelector("button") ) {
+        return header.querySelector("button").textContent
+    } else {
+        return header.textContent;
+    }
 }

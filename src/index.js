@@ -10,6 +10,7 @@ import { addItemToPage, deleteTask } from "./ui/project-page";
 import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage } from "./ui/page-load";
 import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
+import { loadEditForm } from "./ui/to-do-edit";
 
 
 events.on("createNewProject", addProject);
@@ -17,7 +18,7 @@ events.on("createNewProject", addToList);
 events.on("createNewProject", loadProjectPage);
 events.on("createToDo", clearForm);
 events.on("createToDo", addItemToPage);
-events.on("projectDeletion", removeProjectFromNav)
+events.on("projectDeletion", removeProjectFromNav);
 events.on("deleteTask", removeTask);
 
 const projectList = [];
@@ -82,6 +83,9 @@ main.addEventListener("click", e => {
                 break;
             case "to-do-link":
                 loadTaskPage(target, projectList);
+                break;
+            case "edit-task":
+                loadEditForm(projectList);
                 break;
         }
     }

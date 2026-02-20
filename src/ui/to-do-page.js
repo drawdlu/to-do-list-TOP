@@ -9,27 +9,33 @@ export function createTaskPage(task, project) {
 
 function createTaskData(task, project) {
     const container = createContainer("task-page");
-    const taskHeader = createTaskProjectHeader(project);
+    const taskHeader = createTaskProjectHeader(project, "project-name-header");
+    const taskDetails = createContainer("task-details");
     const taskTitle = createTaskTitle(task);
     const taskDueDate = createTaskDueDate(task);
     const taskDescription = createTaskDescription(task);
     const taskNotes = createTaskNotes(task);
 
-    container.append(
-        taskHeader,
+    taskDetails.append(
         taskTitle,
         taskDueDate,
         taskDescription,
         taskNotes
     )
 
+    container.append(
+        taskHeader,
+        taskDetails
+    )
+
     return container;
 }
 
-function createTaskProjectHeader(project) {
+function createTaskProjectHeader(project, headerClass) {
     const container = createContainer("task-project-name");
     const header = document.createElement("h2");
     header.textContent = "Project: ";
+    header.classList.add(headerClass);
     const projectButton = createButton("project-link", project.name);
 
     container.append(header);

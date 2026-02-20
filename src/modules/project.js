@@ -15,10 +15,25 @@ export function createProject(projectName) {
     }
 
     const getToDoFromName = (toDoName) => {
-        const listTitles = list.map( (toDo) => toDo.title.value );
+        const listTitles = getTitlesAsList();
         const indexOfToDo = listTitles.indexOf(toDoName);
-        
+
         return list[indexOfToDo];
+    }
+
+    const taskNameExists = (toDoName) => {
+        const listTitles = getTitlesAsList();
+        const indexOfToDo = listTitles.indexOf(toDoName);
+
+        if ( indexOfToDo === -1 ) {
+            return false;
+        }
+
+        return true;
+    }
+
+    const getTitlesAsList = () => {
+        return list.map( (toDo) => toDo.title.value );
     }
     
     const project =  {
@@ -27,7 +42,8 @@ export function createProject(projectName) {
         editName,
         addItem,
         removeItem,
-        getToDoFromName
+        getToDoFromName,
+        taskNameExists
     };
 
     events.emit("createNewProject", project);
