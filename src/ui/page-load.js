@@ -73,7 +73,7 @@ function getProject(projectList) {
 }
 
 function getToDO(button, project) {
-    const toDoName = button.textContent;
+    const toDoName = button.dataset.name;
 
     return project.getToDoFromName(toDoName);
 }

@@ -1,6 +1,7 @@
 import { createContainer, createInputFormField, createButtonField, createLabel, findProject, addRequired } from "./helpers"
 import createToDo from "../modules/todo";
 import { format } from "date-fns";
+import { loadTaskPage } from "./page-load";
 
 export default function createForm() {
     const formContainer = createFormContainer();
@@ -98,4 +99,32 @@ function clearInputs(...inputs) {
     for ( const input of inputs) {
         input.value = "";
     }
+}
+
+export function saveEdit(form, projectList) {
+    const task = getTaskFromForm(form, projectList);
+    const formData = new FormData(form);
+    const newData = Object.fromEntries(formData.entries());
+
+    editTask(task, newData);
+
+    const button = form.querySelector("button");
+    button.dataset.name = task.title.value;
+    loadTaskPage(button, projectList);
+}
+
+function getTaskFromForm(form, projectList) {
+    const projectName = getProjectNameFromForm(form);
+    const project = findProject(projectList, projectName);
+    const taskName = form.dataset.taskTitle;
+    const task = project.getToDoFromName(taskName);
+
+    return task;
+}
+
+function editTask(task, newData) {
+    task.title.edit(newData.title);
+    task.description.edit(newData.description);
+    task.notes.edit(newData.notes);
+    task.dueDate.edit(newData.date);
 }

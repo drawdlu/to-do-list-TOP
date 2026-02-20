@@ -5,7 +5,7 @@ import { createProject, removeTask } from "./modules/project";
 import createToDoItem from "./modules/todo";
 import { deleteProject } from "./ui/projects-overview";
 import { createProjectFromForm } from "./ui/project-form";
-import { createToDoFromForm, clearForm } from "./ui/todo-form";
+import { createToDoFromForm, clearForm, saveEdit } from "./ui/todo-form";
 import { addItemToPage, deleteTask } from "./ui/project-page";
 import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage } from "./ui/page-load";
 import { events } from "./modules/pubsub";
@@ -62,6 +62,9 @@ main.addEventListener("submit", e => {
         case "create-project":
             createProjectFromForm(form, projectList);
             break;
+        case "save-task-edit":
+            saveEdit(form, projectList);
+            break;
     }
 })
 
@@ -76,7 +79,7 @@ main.addEventListener("click", e => {
                 deleteProject(target, projectList);
                 break;
             case "delete-task":
-                deleteTask(target, projectList)
+                deleteTask(target, projectList);
                 break;
             case "project-link":
                 findAndLoadPage(projectList, target);

@@ -67,6 +67,7 @@ export function createList(containerName, listContainerName, list, appendToList)
 export function createItemName(className, title) {
     const nameContainer = createContainer("name");
     const link = createButton(className, title);
+    link.dataset.name = title;
 
     nameContainer.append(link);
 

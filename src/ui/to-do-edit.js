@@ -49,6 +49,7 @@ function populateForm(form, task) {
     const date = form.querySelector("#date");
     const notes = form.querySelector("#notes");
     const button = form.querySelector(".buttons button");
+    const projectName = getProjectName();
 
     title.value = task.title.value;
     description.value = task.description.value;
@@ -56,8 +57,9 @@ function populateForm(form, task) {
     notes.value = task.notes.value;
 
     changeToEditButton(button);
-
-    form.dataset.formTitle = task.title.value;
+    
+    form.dataset.taskTitle = task.title.value;
+    form.dataset.projectName = projectName;
 
     return form;
 }
