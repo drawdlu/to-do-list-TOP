@@ -77,3 +77,10 @@ function getToDO(button, project) {
 
     return project.getToDoFromName(toDoName);
 }
+
+export function loadTaskFromEdit(data) {
+    const button = document.querySelector("form button");
+    button.dataset.name = data.taskTitle;
+
+    loadTaskPage(button, data.projectList);
+}

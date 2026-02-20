@@ -1,7 +1,7 @@
 import { createContainer, createInputFormField, createButtonField, createLabel, findProject, addRequired } from "./helpers"
 import createToDo from "../modules/todo";
 import { format } from "date-fns";
-import { loadTaskPage } from "./page-load";
+import { events } from "../modules/pubsub";
 
 export default function createForm() {
     const formContainer = createFormContainer();
@@ -108,9 +108,7 @@ export function saveEdit(form, projectList) {
 
     editTask(task, newData);
 
-    const button = form.querySelector("button");
-    button.dataset.name = task.title.value;
-    loadTaskPage(button, projectList);
+    events.emit("editTask", {taskTitle: task.title.value, projectList: projectList});
 }
 
 function getTaskFromForm(form, projectList) {

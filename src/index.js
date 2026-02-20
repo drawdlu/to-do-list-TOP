@@ -7,7 +7,7 @@ import { deleteProject } from "./ui/projects-overview";
 import { createProjectFromForm } from "./ui/project-form";
 import { createToDoFromForm, clearForm, saveEdit } from "./ui/todo-form";
 import { addItemToPage, deleteTask } from "./ui/project-page";
-import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage } from "./ui/page-load";
+import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage, loadTaskFromEdit } from "./ui/page-load";
 import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadEditForm } from "./ui/to-do-edit";
@@ -20,6 +20,7 @@ events.on("createToDo", clearForm);
 events.on("createToDo", addItemToPage);
 events.on("projectDeletion", removeProjectFromNav);
 events.on("deleteTask", removeTask);
+events.on("editTask", loadTaskFromEdit);
 
 const projectList = [];
 
