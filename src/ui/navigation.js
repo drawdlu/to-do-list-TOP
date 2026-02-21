@@ -12,7 +12,8 @@ export function addProject(project) {
 }
 
 export function removeProjectFromNav(projectName) {
-    const liContainer = document.querySelector(`[data-project-name="${projectName}"]`)
+    const button = document.querySelector(`button[data-name="${projectName}"]`)
+    const liContainer = button.parentElement;
     liContainer.remove();
 }
 

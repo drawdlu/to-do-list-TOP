@@ -126,3 +126,8 @@ function editTask(task, newData) {
     task.notes.edit(newData.notes);
     task.dueDate.edit(newData.date);
 }
+
+export function updateFormProjectName(newName) {
+    const form = document.querySelector("div.form form");
+    form.dataset.projectName = newName;
+}

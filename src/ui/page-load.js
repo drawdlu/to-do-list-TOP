@@ -4,6 +4,7 @@ import { createProjectForm } from "./project-form";
 import { findProject, getProjectName } from "./helpers";
 import { createTaskPage } from "./to-do-page";
 import { updateNavigationProjectName } from "./navigation";
+import { updateFormProjectName } from "./todo-form";
 
 const pages = {
     "projects": createProjectsOverview,
@@ -90,6 +91,7 @@ export function updateProjectNames(names) {
     removeProjectEditForm();
     addProjectHeading(names.newName);
     updateNavigationProjectName(names);
+    updateFormProjectName(names.newName);
 }
 
 function addProjectHeading(projectName) {
