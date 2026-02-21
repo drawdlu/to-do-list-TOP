@@ -1,6 +1,6 @@
-import { createContainer, createButton, createList } from "./helpers";
+import { createContainer, createButton, createList, getProjectName, findProject } from "./helpers";
 import { format } from "date-fns";
-import { createChecklistForm } from "./checklist-form";
+import { createChecklistForm, clearCheckListInput } from "./checklist-form";
 
 export function createTaskPage(task, project) {
     const taskData = createTaskData(task, project);
@@ -17,7 +17,7 @@ function createTaskData(task, project) {
     const taskDescription = createTaskDescription(task);
     const taskNotes = createTaskNotes(task);
     const checkListForm = createChecklistForm(task);
-    const checkList = createList("checklist", "checklist-item", task.checklist.values);
+    const checkList = createList("checklist", "checklist-item", task.checklist.values, appendToList);
 
     taskDetails.append(
         taskTitle,
@@ -42,6 +42,7 @@ function createTaskProjectHeader(project, headerClass) {
     header.textContent = "Project: ";
     header.classList.add(headerClass);
     const projectButton = createButton("project-link", project.name);
+    projectButton.dataset.name = project.name;
 
     container.append(header);
     header.append(projectButton);
@@ -89,4 +90,56 @@ function createTaskNotes(task) {
     container.append(noteHeader, p);
 
     return container;
+}
+
+function appendToList(ul, item, containerName) {
+    const itemDiv = createCheckListItem(item, containerName);
+    ul.append(itemDiv);
+}
+
+export function addCheckListItemToPage(checkListItem) {
+    const ul = document.querySelector(".checklist ul");
+    appendToList(ul, checkListItem, "checklist-item");
+}
+
+function createCheckListItem(item, containerName) {
+    const li = document.createElement("li");
+    const itemContainer = createContainer(containerName);
+    const status = getCheckListStatus(item);
+    itemContainer.textContent = `${item.value} : ${status}`;
+
+    li.append(itemContainer);
+
+    return li;
+}
+
+function getCheckListStatus(item) {
+    if ( item.complete ) {
+        return "Complete";
+    } else {
+        return "Pending";
+    }
+}
+
+export function addCheckListItem(form, projectList) {
+    const value = getValueFromForm(form);
+    const taskName = getTaskName();
+    const project = findProject(projectList, getProjectName());
+    const task = project.getToDoFromName(taskName);
+
+    task.checklist.add(value);
+    clearCheckListInput();
+}
+
+function getValueFromForm(form) {
+    const formData = new FormData(form);
+    const item = Object.fromEntries(formData.entries());
+
+    return item.value
+}
+
+function getTaskName() {
+    const taskHeader = document.querySelector(".task-title h3");
+    
+    return taskHeader.textContent;
 }

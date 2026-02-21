@@ -12,6 +12,7 @@ import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadTaskEditForm } from "./ui/to-do-edit";
 import { loadProjectEditForm } from "./ui/project-edit";
+import { addCheckListItemToPage, addCheckListItem } from "./ui/to-do-page";
 
 
 events.on("createNewProject", addProject);
@@ -23,6 +24,7 @@ events.on("projectDeletion", removeProjectFromNav);
 events.on("deleteTask", removeTask);
 events.on("editTask", loadTaskFromEdit);
 events.on("editProject", updateProjectNames);
+events.on("createCheckListItem", addCheckListItemToPage);
 
 const projectList = [];
 
@@ -70,6 +72,9 @@ main.addEventListener("submit", e => {
             break;
         case "save-project-edit":
             saveProjectEdit(form, projectList);
+            break;
+        case "add-checklist-item": 
+            addCheckListItem(form, projectList);
             break;
     }
 })

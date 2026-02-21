@@ -12,3 +12,8 @@ export function createChecklistForm(task) {
 
     return container;
 }
+
+export function clearCheckListInput() {
+    const checkListInput = document.querySelector(".checklist-form form input");
+    checkListInput.value = "";
+}

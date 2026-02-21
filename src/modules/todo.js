@@ -78,10 +78,14 @@ function createChecklistItem(initialValue) {
 
     const edit = (newValue) => { value = newValue };
 
-    return {
+    const checkListItem =  {
         get value() { return value; },
         get completed() { return completed; },
         edit,
         toggle
     };
+
+    events.emit("createCheckListItem", checkListItem);
+
+    return checkListItem;
 }
