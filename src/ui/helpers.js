@@ -98,8 +98,10 @@ export function findProject(projectList, text) {
 export function getProjectName() {
     const header = document.querySelector("h2.project-name-header");
 
-    if ( header.querySelector("button") ) {
-        return header.querySelector("button").textContent
+    if ( header === null ) {
+        return document.querySelector(".project-form form").dataset.projectName;
+    } else if ( header.querySelector("button") ) {
+        return header.querySelector("button").textContent;
     } else {
         return header.textContent;
     }
