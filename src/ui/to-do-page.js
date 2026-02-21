@@ -1,5 +1,6 @@
-import { createContainer, createButton } from "./helpers";
+import { createContainer, createButton, createList } from "./helpers";
 import { format } from "date-fns";
+import { createChecklistForm } from "./checklist-form";
 
 export function createTaskPage(task, project) {
     const taskData = createTaskData(task, project);
@@ -15,12 +16,16 @@ function createTaskData(task, project) {
     const taskDueDate = createTaskDueDate(task);
     const taskDescription = createTaskDescription(task);
     const taskNotes = createTaskNotes(task);
+    const checkListForm = createChecklistForm(task);
+    const checkList = createList("checklist", "checklist-item", task.checklist.values);
 
     taskDetails.append(
         taskTitle,
         taskDueDate,
         taskDescription,
-        taskNotes
+        taskNotes,
+        checkListForm,
+        checkList
     )
 
     container.append(
