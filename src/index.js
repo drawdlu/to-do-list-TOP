@@ -10,7 +10,8 @@ import { addItemToPage, deleteTask } from "./ui/project-page";
 import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage, loadTaskFromEdit } from "./ui/page-load";
 import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
-import { loadEditForm } from "./ui/to-do-edit";
+import { loadTaskEditForm } from "./ui/to-do-edit";
+import { loadProjectEditForm } from "./ui/project-edit";
 
 
 events.on("createNewProject", addProject);
@@ -89,7 +90,10 @@ main.addEventListener("click", e => {
                 loadTaskPage(target, projectList);
                 break;
             case "edit-task":
-                loadEditForm(projectList);
+                loadTaskEditForm(projectList);
+                break;
+            case "edit-project-name":
+                loadProjectEditForm(projectList);
                 break;
         }
     }

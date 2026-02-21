@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import createForm from "./todo-form";
 import { getProjectName, findProject } from "./helpers";
 
-export function loadEditForm(projectList) {
+export function loadTaskEditForm(projectList) {
     const container = getContainer();
     const form = createToDoForm(projectList);
     removeDetails();
