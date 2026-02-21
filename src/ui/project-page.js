@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import createForm from "./todo-form";
-import { createContainer, createButtonField, createList, createItemName, findProject, getProjectName } from "./helpers";
+import { createContainer, createButtonField, createList, createItemName, findProject, getProjectName, createButton } from "./helpers";
 import { events } from "../modules/pubsub";
 
 export function createProjectPage(project) {
@@ -26,11 +26,15 @@ function addNameToForm(formDiv, projectName) {
 }
 
 function createProjectHeading(name) {
+    const container = createContainer("project-name");
     const h2 = document.createElement("h2");
+    const button = createButton("edit-project-name", "Edit Name");
     h2.textContent = name;
     h2.classList.add("project-name-header");
 
-    return h2;
+    container.append(h2, button);
+
+    return container;
 }
 
 function appendToList(ul, item, containerName) {
