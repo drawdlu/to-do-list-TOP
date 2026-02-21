@@ -25,7 +25,7 @@ function addNameToForm(formDiv, projectName) {
     form.dataset.projectName = projectName;
 }
 
-function createProjectHeading(name) {
+export function createProjectHeading(name) {
     const container = createContainer("project-name");
     const h2 = document.createElement("h2");
     const button = createButton("edit-project-name", "Edit Name");

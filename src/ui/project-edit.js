@@ -6,9 +6,9 @@ export function loadProjectEditForm(projectList) {
     const projectName = getProjectName();
     removeHeading();
 
-    const form = createProjectForm();
-    editForm(form, projectName);
-    projectContainer.prepend(form);
+    const formContainer = createProjectForm();
+    editForm(formContainer, projectName);
+    projectContainer.prepend(formContainer);
 
 }
 
@@ -17,12 +17,15 @@ function removeHeading() {
     headingContainer.remove();
 }
 
-function editForm(form, projectName) {
-    const button = form.querySelector("button");
+function editForm(formContainer, projectName) {
+    const button = formContainer.querySelector("button");
     changeButton(button);
 
-    const input = form.querySelector("input");
+    const input = formContainer.querySelector("input");
     changeInput(input, projectName);
+
+    const form = formContainer.querySelector("form");
+    form.dataset.projectName = projectName;
 }
 
 function changeInput(input, projectName) {

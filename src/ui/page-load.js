@@ -1,8 +1,9 @@
 import { createProjectsOverview } from "./projects-overview";
-import { createProjectPage } from "./project-page";
+import { createProjectPage, createProjectHeading } from "./project-page";
 import { createProjectForm } from "./project-form";
 import { findProject, getProjectName } from "./helpers";
 import { createTaskPage } from "./to-do-page";
+import { updateNavigationProjectName } from "./navigation";
 
 const pages = {
     "projects": createProjectsOverview,
@@ -11,7 +12,7 @@ const pages = {
 
 export function findAndLoadPage(projectList, button) {
     if (button.dataset.action === "project-link" ) {
-        const project = findProject(projectList, button.textContent);
+        const project = findProject(projectList, button.dataset.name);
         loadProjectPage(project);
     } else {
         loadNavPage(projectList, button);
@@ -83,4 +84,23 @@ export function loadTaskFromEdit(data) {
     button.dataset.name = data.taskTitle;
 
     loadTaskPage(button, data.projectList);
+}
+
+export function updateProjectNames(names) {
+    removeProjectEditForm();
+    addProjectHeading(names.newName);
+    updateNavigationProjectName(names);
+}
+
+function addProjectHeading(projectName) {
+    const projectContainer = document.querySelector("div.project-container");
+    const projectHeader = createProjectHeading(projectName);
+
+    projectContainer.prepend(projectHeader);
+}
+
+function removeProjectEditForm() {
+    const formContainer = document.querySelector("div.project-form");
+
+    formContainer.remove();
 }

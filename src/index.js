@@ -4,10 +4,10 @@ import { format } from "date-fns";
 import { createProject, removeTask } from "./modules/project";
 import createToDoItem from "./modules/todo";
 import { deleteProject } from "./ui/projects-overview";
-import { createProjectFromForm } from "./ui/project-form";
+import { createProjectFromForm, saveProjectEdit } from "./ui/project-form";
 import { createToDoFromForm, clearForm, saveEdit } from "./ui/todo-form";
 import { addItemToPage, deleteTask } from "./ui/project-page";
-import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage, loadTaskFromEdit } from "./ui/page-load";
+import { findAndLoadPage, loadProjectListPage, loadProjectPage, loadTaskPage, loadTaskFromEdit, updateProjectNames } from "./ui/page-load";
 import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadTaskEditForm } from "./ui/to-do-edit";
@@ -22,6 +22,7 @@ events.on("createToDo", addItemToPage);
 events.on("projectDeletion", removeProjectFromNav);
 events.on("deleteTask", removeTask);
 events.on("editTask", loadTaskFromEdit);
+events.on("editProject", updateProjectNames);
 
 const projectList = [];
 
@@ -66,6 +67,9 @@ main.addEventListener("submit", e => {
             break;
         case "save-task-edit":
             saveEdit(form, projectList);
+            break;
+        case "save-project-edit":
+            saveProjectEdit(form, projectList);
             break;
     }
 })

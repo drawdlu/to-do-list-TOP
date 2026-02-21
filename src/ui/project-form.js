@@ -1,5 +1,6 @@
-import { createContainer, createInputFormField, createButtonField, addRequired } from "./helpers";
+import { createContainer, createInputFormField, createButtonField, addRequired, findProject } from "./helpers";
 import { createProject } from "../modules/project";
+import { events } from "../modules/pubsub";
 
 export function createProjectForm() {
     const container = createContainer("project-form");
@@ -15,16 +16,14 @@ export function createProjectForm() {
 }
 
 export function createProjectFromForm(form, projectList) {
-    const formData = new FormData(form);
-    const project = Object.fromEntries(formData.entries());
-    const newProjectName = project.name;
+    const newProjectName = getProjectNameFromForm(form);
 
     if (projectExists(newProjectName, projectList)) {
         alert("This project already exists");
     } else if ( newProjectName.trimStart() === "" ) {
         alert("Name Required");
     } else {
-        const newProject = createProject(newProjectName);
+        createProject(newProjectName);
     }   
 
 }
@@ -37,4 +36,19 @@ function projectExists(name, projectList) {
     } else {
         return false;
     }
+}
+
+export function saveProjectEdit(form, projectList) {
+    const newProjectName = getProjectNameFromForm(form);
+    const previousProjectName = form.dataset.projectName;
+    const project = findProject(projectList, previousProjectName);
+
+    project.editName(newProjectName);
+    events.emit("editProject", {oldName: previousProjectName, newName: newProjectName });
+}
+
+function getProjectNameFromForm(form) {
+    const formData = new FormData(form);
+    const project = Object.fromEntries(formData.entries());
+    return project.name;
 }
