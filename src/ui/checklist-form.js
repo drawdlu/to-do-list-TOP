@@ -1,4 +1,4 @@
-import { createContainer, createInputFormField, createButtonField } from "./helpers";
+import { createContainer, createInputFormField, createButtonField, addRequired } from "./helpers";
 
 export function createChecklistForm(task) {
     const container = createContainer("checklist-form");
@@ -7,6 +7,7 @@ export function createChecklistForm(task) {
     const input = createInputFormField("value", "text", "Checklist Item: ");
     const button = createButtonField("add-checklist-item", "Add Item");
 
+    addRequired(input);
     container.append(form);
     form.append(input, button);
 
