@@ -105,19 +105,29 @@ export function addCheckListItemToPage(checkListItem) {
 function createCheckListItem(item, containerName) {
     const li = document.createElement("li");
     const itemContainer = createContainer(containerName);
-    const status = getCheckListStatus(item);
-    itemContainer.textContent = `${item.value} : ${status}`;
+
+    insertItemAndStatus(item, itemContainer);
 
     li.append(itemContainer);
 
     return li;
 }
 
-function getCheckListStatus(item) {
-    if ( item.complete ) {
-        return "Complete";
+function insertItemAndStatus(item, itemContainer) {
+    const checkbox = document.createElement("input");
+    checkbox.setAttribute("type", "checkbox");
+
+    if ( item.completed ) {
+        checkbox.setAttribute("checked", "");
+        const del = document.createElement("del");
+
+        del.textContent = item.value
+        del.prepend(checkbox)
+        
+        itemContainer.append(del);
     } else {
-        return "Pending";
+        itemContainer.textContent = item.value;
+        itemContainer.prepend(checkbox);
     }
 }
 
