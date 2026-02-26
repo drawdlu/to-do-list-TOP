@@ -55,24 +55,49 @@ function createText(initialValue = "") {
 
 function createChecklist() {
     let values = [];
+    let currentID = 0;
 
-    const add = (value) => { values.push(createChecklistItem(value)) };
+    const add = (value) => { values.push(createChecklistItem(value, currentID++)) };
 
     const remove = (value) => { 
         const valueIndex = values.indexOf(value);
         values.splice(valueIndex, 1);
     };
 
+    const findItemFromID = (id) => {
+        return searchList(id, 0, values.length - 1)
+    }
+
+    const searchList = (idValue, start, end) => {
+        let mid = Math.trunc((start + end) / 2);
+
+        if ( start > end) {
+            return null;
+        }
+
+        if ( values[mid].id == idValue) {
+            return values[mid];
+        } else if ( values[mid].id < idValue) {
+            start = mid + 1;
+        } else {
+            end = mid - 1;
+        }
+
+        return searchList(idValue, start, end);
+    }
+
     return {
         get values() { return [...values]; },
         add,
-        remove
+        remove,
+        findItemFromID
     };
 }
 
-function createChecklistItem(initialValue) {
+function createChecklistItem(initialValue, itemID) {
     let completed = false;
     let value = initialValue;
+    const id = itemID;
 
     const toggle = () => { completed = !completed };
 
@@ -81,6 +106,7 @@ function createChecklistItem(initialValue) {
     const checkListItem =  {
         get value() { return value; },
         get completed() { return completed; },
+        get id() { return id; },
         edit,
         toggle
     };

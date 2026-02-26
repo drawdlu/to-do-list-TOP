@@ -105,6 +105,7 @@ export function addCheckListItemToPage(checkListItem) {
 function createCheckListItem(item, containerName) {
     const li = document.createElement("li");
     const itemContainer = createContainer(containerName);
+    itemContainer.dataset.id = item.id;
 
     insertItemAndStatus(item, itemContainer);
 
@@ -152,4 +153,51 @@ function getTaskName() {
     const taskHeader = document.querySelector(".task-title h3");
     
     return taskHeader.textContent;
+}
+
+export function updateList(target, projectList) {
+    const project = findProject(projectList, getProjectName());
+    const taskName = getTaskName();
+    const task = project.getToDoFromName(taskName);
+    const id = getIdFromContainer(target.parentElement);
+
+    const item = task.checklist.findItemFromID(id);
+    item.toggle();
+    toggleDelWrap(target);
+}
+
+function getIdFromContainer(container) {
+    if (container.nodeName == "DEL") {
+        container = container.parentElement;
+    }
+
+    return container.dataset.id;
+}
+
+function toggleDelWrap(target) {
+    if ( target.parentElement.nodeName == "DEL" ) {
+        removeDelWrap(target);
+    } else {
+        addDelWrap(target);
+    }
+}
+
+function removeDelWrap(target) {
+    const container = target.parentElement.parentElement;
+    const del = target.parentElement;
+    const text = del.textContent;
+
+    container.textContent = text;
+    container.prepend(target);
+    del.remove();
+}
+
+function addDelWrap(target) {
+    const container = target.parentElement;
+    const text = container.textContent;
+    const delWrapper = document.createElement("del");
+
+    delWrapper.textContent = text;
+    delWrapper.prepend(target);
+    container.replaceChildren(delWrapper);
 }

@@ -12,7 +12,7 @@ import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadTaskEditForm } from "./ui/to-do-edit";
 import { loadProjectEditForm } from "./ui/project-edit";
-import { addCheckListItemToPage, addCheckListItem } from "./ui/to-do-page";
+import { addCheckListItemToPage, addCheckListItem, updateList } from "./ui/to-do-page";
 
 
 events.on("createNewProject", addProject);
@@ -105,5 +105,13 @@ main.addEventListener("click", e => {
                 loadProjectEditForm(projectList);
                 break;
         }
+    }
+})
+
+main.addEventListener("change", e => {
+    const target = e.target;
+
+    if ( target.nodeName === "INPUT" && target.type === "checkbox") {
+        updateList(target, projectList);
     }
 })
