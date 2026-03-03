@@ -12,7 +12,7 @@ import { events } from "./modules/pubsub";
 import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadTaskEditForm } from "./ui/to-do-edit";
 import { loadProjectEditForm } from "./ui/project-edit";
-import { addCheckListItemToPage, addCheckListItem, updateList } from "./ui/to-do-page";
+import { addCheckListItemToPage, addCheckListItem, updateList, deleteChecklistItem } from "./ui/to-do-page";
 
 
 events.on("createNewProject", addProject);
@@ -103,6 +103,9 @@ main.addEventListener("click", e => {
                 break;
             case "edit-project-name":
                 loadProjectEditForm(projectList);
+                break;
+            case "delete-checklist-item":
+                deleteChecklistItem(target, projectList);
                 break;
         }
     }

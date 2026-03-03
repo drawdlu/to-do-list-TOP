@@ -117,6 +117,7 @@ function createCheckListItem(item, containerName) {
 function insertItemAndStatus(item, itemContainer) {
     const checkbox = document.createElement("input");
     checkbox.setAttribute("type", "checkbox");
+    const button = createButton("delete-checklist-item", "delete");
 
     if ( item.completed ) {
         checkbox.setAttribute("checked", "");
@@ -124,11 +125,13 @@ function insertItemAndStatus(item, itemContainer) {
 
         del.textContent = item.value
         del.prepend(checkbox)
+        del.append(button);
         
         itemContainer.append(del);
     } else {
         itemContainer.textContent = item.value;
         itemContainer.prepend(checkbox);
+        itemContainer.append(button);
     }
 }
 
@@ -185,19 +188,35 @@ function toggleDelWrap(target) {
 function removeDelWrap(target) {
     const container = target.parentElement.parentElement;
     const del = target.parentElement;
-    const text = del.textContent;
+    const text = getTextExceptButton(container);
+    const button = container.querySelector("button");
 
     container.textContent = text;
     container.prepend(target);
+    container.append(button);
     del.remove();
 }
 
 function addDelWrap(target) {
     const container = target.parentElement;
-    const text = container.textContent;
+    const text = getTextExceptButton(container);
+    const button = container.querySelector("button");
     const delWrapper = document.createElement("del");
 
     delWrapper.textContent = text;
     delWrapper.prepend(target);
     container.replaceChildren(delWrapper);
+    container.append(button);
+}
+
+export function deleteChecklistItem(target, projectList) {
+    const container = target.closest("div.checklist-item");
+}
+
+function getTextExceptButton(container) {
+    const clone = container.cloneNode(true);
+    const cloneButton = clone.querySelector("button");
+    cloneButton.remove();
+
+    return clone.textContent;
 }
