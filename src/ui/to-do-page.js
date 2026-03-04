@@ -159,14 +159,20 @@ function getTaskName() {
 }
 
 export function updateList(target, projectList) {
-    const project = findProject(projectList, getProjectName());
-    const taskName = getTaskName();
-    const task = project.getToDoFromName(taskName);
+    const task = getTask(projectList);
     const id = getIdFromContainer(target.parentElement);
 
     const item = task.checklist.findItemFromID(id);
     item.toggle();
     toggleDelWrap(target);
+}
+
+function getTask(projectList) {
+    const project = findProject(projectList, getProjectName());
+    const taskName = getTaskName();
+    const task = project.getToDoFromName(taskName);
+
+    return task;
 }
 
 function getIdFromContainer(container) {
@@ -210,7 +216,26 @@ function addDelWrap(target) {
 }
 
 export function deleteChecklistItem(target, projectList) {
-    const container = target.closest("div.checklist-item");
+    const divContainer = target.closest("div.checklist-item");
+    const task = getTask(projectList);
+    const id = getIdFromContainer(divContainer);
+    const item = task.checklist.findItemFromID(id);
+
+    deleteListItemFromTask(divContainer, projectList);
+    deleteListItemFromPage(divContainer);
+}
+
+function deleteListItemFromPage(divContainer) {
+    const li = divContainer.closest("li");
+    li.remove();
+}
+
+function deleteListItemFromTask(container, projectList) {
+    const task = getTask(projectList);
+    const id = getIdFromContainer(container);
+    const item = task.checklist.findItemFromID(id);
+
+    task.checklist.remove(item.value);
 }
 
 function getTextExceptButton(container) {
