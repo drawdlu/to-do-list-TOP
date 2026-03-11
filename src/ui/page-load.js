@@ -32,9 +32,15 @@ function loadNavPage(projectList, button) {
 export function loadProjectPage(project) {
     const contentDiv = getContentDiv();
     const projectPage = createProjectPage(project);
+    changeDataPageID("project-page");
 
     clearDiv(contentDiv);
     contentDiv.append(projectPage);
+}
+
+function changeDataPageID(name) {
+    const contentDiv = document.querySelector(".content");
+    contentDiv.dataset.pageId = name;
 }
 
 function getContentDiv() {
@@ -56,6 +62,7 @@ export function loadProjectListPage(projectList) {
 export function loadTaskPage(button, projectList) {
     const taskPage = getTaskPage(button, projectList);
     const content = document.querySelector("main .content");
+    changeDataPageID("task-page");
 
     clearDiv(content);
     content.append(taskPage);

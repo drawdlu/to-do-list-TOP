@@ -38,19 +38,21 @@ export function createProjectHeading(name) {
 }
 
 function appendToList(ul, item, containerName) {
-    const itemDiv = createListItem(item.title.value, item.dueDate.value, containerName);
+    const itemDiv = createListItem(item.title.value, item.dueDate.value, item.completed, containerName);
     ul.append(itemDiv);
 }
 
-function createListItem(title, date, containerName) {
+function createListItem(title, date, status, containerName) {
     const li = document.createElement("li");
     const itemContainer = createContainer(containerName);
     const itemName = createItemName("to-do-link", title);
     const itemDate = createItemDate(date);
     const buttons = createButtonField("delete-task", "Delete");
+    const statusButton = createStatusButton(status);
 
     itemContainer.append(
         itemName,
+        statusButton,
         itemDate,
         buttons
     )
@@ -58,6 +60,14 @@ function createListItem(title, date, containerName) {
     li.append(itemContainer)
 
     return li;
+}
+
+function createStatusButton(completed) {
+    if ( completed ) {
+        return createButtonField("status-toggle", "Complete");
+    } else {
+        return createButtonField("status-toggle", "Incomplete");
+    }
 }
 
 function createItemDate(date) {
@@ -103,4 +113,12 @@ function getTaskNameFromContainer(container) {
 
 function getContainer(targetButton) {
     return targetButton.parentElement.parentElement.parentElement;
+}
+
+export function updateStatusButton(button, completed) {
+    if ( completed ) {
+        button.textContent = "Complete"
+    } else {
+        button.textContent = "Incomplete"
+    }
 }

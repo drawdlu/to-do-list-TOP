@@ -64,9 +64,9 @@ export function createList(containerName, listContainerName, list, appendToList)
     return listContainer;
 }
 
-export function createItemName(className, title) {
+export function createItemName(dataAction, title) {
     const nameContainer = createContainer("name");
-    const link = createButton(className, title);
+    const link = createButton(dataAction, title);
     link.dataset.name = title;
 
     nameContainer.append(link);
@@ -105,4 +105,18 @@ export function getProjectName() {
     } else {
         return header.textContent;
     }
+}
+
+export function getProjectFromPage(projectList) {
+    const projectName = getProjectName();
+    const project = findProject(projectList, projectName);
+
+    return project;
+}
+
+export function getTaskNameFromProjectPage(target) {
+    const li = target.closest("li");
+    const titleButton = li.querySelector(".name button");
+    
+    return titleButton.textContent;
 }
