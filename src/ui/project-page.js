@@ -114,11 +114,3 @@ function getTaskNameFromContainer(container) {
 function getContainer(targetButton) {
     return targetButton.parentElement.parentElement.parentElement;
 }
-
-export function updateStatusButton(button, completed) {
-    if ( completed ) {
-        button.textContent = "Complete"
-    } else {
-        button.textContent = "Incomplete"
-    }
-}

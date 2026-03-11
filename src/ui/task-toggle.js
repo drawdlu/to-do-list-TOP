@@ -1,5 +1,5 @@
 import { getProjectFromPage, getTaskNameFromProjectPage } from "./helpers";
-import { updateStatusButton } from "./project-page";
+import { getTaskName } from "./to-do-page";
 
 export function toggleStatus(target, projectList) {
     const contentDiv = document.querySelector(".content");
@@ -8,7 +8,7 @@ export function toggleStatus(target, projectList) {
     if ( dataPageId == "project-page" ) {
         toggleStatusOnProjectPage(target, projectList);
     } else if ( dataPageId == "task-page" ) {
-        console.log("task page");
+        toggleStatusOnTaskPage(target, projectList);
     }
 }
 
@@ -19,9 +19,32 @@ function toggleStatusOnProjectPage(target, projectList) {
     updateStatusButton(target, task.completed);
 }
 
+function toggleStatusOnTaskPage(target, projectList) {
+    const task = getTaskFromTaskPage(projectList);
+    task.toggle();
+    
+    updateStatusButton(target, task.completed);
+}
+
+
+function getTaskFromTaskPage(projectList) { 
+    const taskName = getTaskName();
+    const project = getProjectFromPage(projectList);
+
+    return project.getToDoFromName(taskName);
+}
+
 function getTaskFromProjectPage(target, projectList) {
     const taskName = getTaskNameFromProjectPage(target);
     const project = getProjectFromPage(projectList);
 
     return project.getToDoFromName(taskName);
+}
+
+function updateStatusButton(button, completed) {
+    if ( completed ) {
+        button.textContent = "Complete"
+    } else {
+        button.textContent = "Incomplete"
+    }
 }

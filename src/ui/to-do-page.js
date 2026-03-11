@@ -1,4 +1,4 @@
-import { createContainer, createButton, createList, getProjectName, findProject } from "./helpers";
+import { createContainer, createButton, createList, getProjectName, findProject, createButtonField } from "./helpers";
 import { format } from "date-fns";
 import { createChecklistForm, clearCheckListInput } from "./checklist-form";
 
@@ -36,6 +36,12 @@ function createTaskData(task, project) {
     return container;
 }
 
+function createTaskStatusButton(task) {
+    const button = createButtonField("status-toggle", task.completed ? "Complete" : "Incomplete");
+
+    return button;
+}
+
 function createTaskProjectHeader(project, headerClass) {
     const container = createContainer("task-project-name");
     const header = document.createElement("h2");
@@ -54,9 +60,10 @@ function createTaskTitle(task) {
     const container = createContainer("task-title");
     const header = document.createElement("h3");
     header.textContent = task.title.value;
+    const taskStatusButton = createTaskStatusButton(task);
     const editButton = createButton("edit-task", "Edit");
 
-    container.append(header, editButton);
+    container.append(header, taskStatusButton, editButton);
 
     return container;
 }
@@ -152,7 +159,7 @@ function getValueFromForm(form) {
     return item.value
 }
 
-function getTaskName() {
+export function getTaskName() {
     const taskHeader = document.querySelector(".task-title h3");
     
     return taskHeader.textContent;
