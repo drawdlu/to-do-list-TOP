@@ -90,9 +90,7 @@ function createDueDateSpan() {
 
 export function addItemToPage(todo) {
     const ul = document.querySelector(".project-list ul");
-    const newItem = createListItem(todo.title.value, todo.dueDate.value, "todo-item");
-
-    ul.append(newItem);
+    appendToList(ul, todo, "todo-item")
 }
 
 export function deleteTask(target, projectList) {
