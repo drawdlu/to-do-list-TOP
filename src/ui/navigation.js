@@ -18,7 +18,7 @@ export function removeProjectFromNav(projectName) {
 }
 
 export function updateNavigationProjectName(names) {
-    const button = document.querySelector(`button[data-name="Default"]`)
+    const button = document.querySelector(`button[data-name="${names.oldName}"]`)
     const newName = names.newName
 
     button.textContent = newName;
