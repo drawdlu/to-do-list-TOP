@@ -38,21 +38,23 @@ export function createProjectHeading(name) {
 }
 
 function appendToList(ul, item, containerName) {
-    const itemDiv = createListItem(item.title.value, item.dueDate.value, item.completed, containerName);
+    const itemDiv = createListItem(item.title.value, item.dueDate.value, item.completed, item.getPriority(), containerName);
     ul.append(itemDiv);
 }
 
-function createListItem(title, date, status, containerName) {
+function createListItem(title, date, status, priority, containerName) {
     const li = document.createElement("li");
     const itemContainer = createContainer(containerName);
     const itemName = createItemName("to-do-link", title);
     const itemDate = createItemDate(date);
     const buttons = createButtonField("delete-task", "Delete");
     const statusButton = createStatusButton(status);
+    const priorityButton = createPriorityButton(priority);
 
     itemContainer.append(
         itemName,
         statusButton,
+        priorityButton,
         itemDate,
         buttons
     )
@@ -60,6 +62,10 @@ function createListItem(title, date, status, containerName) {
     li.append(itemContainer)
 
     return li;
+}
+
+function createPriorityButton(value) {
+    return createButtonField("priority-toggle", value);
 }
 
 function createStatusButton(completed) {

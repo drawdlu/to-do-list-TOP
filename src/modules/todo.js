@@ -12,6 +12,10 @@ export default function createToDoItem(title, description, dueDate, notes = "") 
         priorityIndex = (priorityIndex + 1) % priority.length;
     };
 
+    const getPriority = () => {
+        return priority[priorityIndex];
+    }
+
     const todo =  { 
         title: createText(title),
         description: createText(description),
@@ -21,7 +25,8 @@ export default function createToDoItem(title, description, dueDate, notes = "") 
         get completed() { return completed; },
         get priority() { return priority[priorityIndex]; },
         toggle,
-        togglePriority
+        togglePriority,
+        getPriority
     };
 
     events.emit("createToDo", todo);
