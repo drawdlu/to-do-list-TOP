@@ -12,6 +12,28 @@ export function toggleStatus(target, projectList) {
     }
 }
 
+export function priorityToggle(target, projectList) {
+    const contentDiv = document.querySelector(".content");
+    const dataPageId = contentDiv.dataset.pageId;
+
+    if ( dataPageId == "project-page" ) {
+        togglePriorityOnProjectPage(target, projectList);
+    } else if ( dataPageId == "task-page" ) {
+        // togglePriorityOnTaskPage
+    }
+}
+
+function togglePriorityOnProjectPage(target, projectList) {
+    const task = getTaskFromProjectPage(target, projectList);
+    task.togglePriority();
+
+    updatePriorityButton(target, task.getPriority());
+}
+
+function updatePriorityButton(button, value) {
+    button.textContent = value;
+}
+
 function toggleStatusOnProjectPage(target, projectList) {
     const task = getTaskFromProjectPage(target, projectList);
     task.toggle();

@@ -13,7 +13,7 @@ import { addProject, removeProjectFromNav } from "./ui/navigation";
 import { loadTaskEditForm } from "./ui/to-do-edit";
 import { loadProjectEditForm } from "./ui/project-edit";
 import { addCheckListItemToPage, addCheckListItem, updateList, deleteChecklistItem } from "./ui/to-do-page";
-import { toggleStatus } from "./ui/task-toggle";
+import { toggleStatus, priorityToggle } from "./ui/task-toggle";
 
 
 events.on("createNewProject", addProject);
@@ -110,6 +110,9 @@ main.addEventListener("click", e => {
                 break;
             case "status-toggle": 
                 toggleStatus(target, projectList);
+                break;
+            case "priority-toggle": 
+                priorityToggle(target, projectList);
                 break;
         }
     }
