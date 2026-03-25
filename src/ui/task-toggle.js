@@ -19,8 +19,15 @@ export function priorityToggle(target, projectList) {
     if ( dataPageId == "project-page" ) {
         togglePriorityOnProjectPage(target, projectList);
     } else if ( dataPageId == "task-page" ) {
-        // togglePriorityOnTaskPage
+        togglePriorityOnTaskPage(target, projectList);
     }
+}
+
+function togglePriorityOnTaskPage(target, projectList) {
+    const task = getTaskFromTaskPage(projectList);
+    task.togglePriority();
+    
+    updatePriorityButton(target, task.getPriority());
 }
 
 function togglePriorityOnProjectPage(target, projectList) {

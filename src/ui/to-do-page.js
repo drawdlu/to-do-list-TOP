@@ -61,9 +61,10 @@ function createTaskTitle(task) {
     const header = document.createElement("h3");
     header.textContent = task.title.value;
     const taskStatusButton = createTaskStatusButton(task);
+    const taskPriorityButton = createButtonField("priority-toggle", task.getPriority());
     const editButton = createButton("edit-task", "Edit");
 
-    container.append(header, taskStatusButton, editButton);
+    container.append(header, taskStatusButton, taskPriorityButton, editButton);
 
     return container;
 }
