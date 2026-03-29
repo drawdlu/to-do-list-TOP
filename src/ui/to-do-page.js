@@ -225,9 +225,6 @@ function addDelWrap(target) {
 
 export function deleteChecklistItem(target, projectList) {
     const divContainer = target.closest("div.checklist-item");
-    const task = getTask(projectList);
-    const id = getIdFromContainer(divContainer);
-    const item = task.checklist.findItemFromID(id);
 
     deleteListItemFromTask(divContainer, projectList);
     deleteListItemFromPage(divContainer);
@@ -243,7 +240,7 @@ function deleteListItemFromTask(container, projectList) {
     const id = getIdFromContainer(container);
     const item = task.checklist.findItemFromID(id);
 
-    task.checklist.remove(item.value);
+    task.checklist.remove(item);
 }
 
 function getTextExceptButton(container) {

@@ -70,25 +70,11 @@ function createChecklist() {
     };
 
     const findItemFromID = (id) => {
-        return searchList(id, 0, values.length - 1)
+        return searchList(id)
     }
 
-    const searchList = (idValue, start, end) => {
-        let mid = Math.trunc((start + end) / 2);
-
-        if ( start > end) {
-            return null;
-        }
-
-        if ( values[mid].id == idValue) {
-            return values[mid];
-        } else if ( values[mid].id < idValue) {
-            start = mid + 1;
-        } else {
-            end = mid - 1;
-        }
-
-        return searchList(idValue, start, end);
+    const searchList = (idValue) => {
+        return values.find(item => item.id == idValue);
     }
 
     return {
