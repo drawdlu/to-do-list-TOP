@@ -106,8 +106,12 @@ function appendToList(ul, item, containerName) {
 }
 
 export function addCheckListItemToPage(checkListItem) {
-    const ul = document.querySelector(".checklist ul");
-    appendToList(ul, checkListItem, "checklist-item");
+    const contentDiv = document.querySelector(".content");
+
+    if ( contentDiv.dataset.pageId == "task-page") {
+        const ul = document.querySelector(".checklist ul");
+        appendToList(ul, checkListItem, "checklist-item");
+    }
 }
 
 function createCheckListItem(item, containerName) {

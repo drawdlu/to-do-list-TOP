@@ -28,10 +28,24 @@ function buildProjectObject(project) {
 }
 
 function buildTaskObject(task) {
-    console.log(task);
     const toDoItem = createToDoItem(task.title.value, task.description.value, format(task.dueDate.value, "y-M-d"), task.notes.value);
     updateCompletedAndPriority(task, toDoItem);
+    buildChecklistItems(task, toDoItem);
+
     return toDoItem;
+}
+
+function buildChecklistItems(taskDeSerialized, toDoItem) {
+    for ( const checkListItem of taskDeSerialized.checklist.values) {
+        toDoItem.checklist.add(checkListItem.value);
+        toggleIfChecklistItemCompleted(checkListItem, toDoItem)
+    }
+}
+
+function toggleIfChecklistItemCompleted(checkListItem, toDoItem) {
+    if ( checkListItem.completed ) {
+        toDoItem.checklist.values.at(-1).toggle()
+    }
 }
 
 function updateCompletedAndPriority(taskDeSerialized, toDoItem) {
