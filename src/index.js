@@ -14,7 +14,7 @@ import { loadTaskEditForm } from "./ui/to-do-edit";
 import { loadProjectEditForm } from "./ui/project-edit";
 import { addCheckListItemToPage, addCheckListItem, updateList, deleteChecklistItem } from "./ui/to-do-page";
 import { toggleStatus, priorityToggle } from "./ui/task-toggle";
-
+import { saveToLocal, loadProjectsFromLocal } from "./storage/local";
 
 events.on("createNewProject", addProject);
 events.on("createNewProject", addToList);
@@ -26,8 +26,24 @@ events.on("deleteTask", removeTask);
 events.on("editTask", loadTaskFromEdit);
 events.on("editProject", updateProjectNames);
 events.on("createCheckListItem", addCheckListItemToPage);
+events.on("projectCRUD", saveProjectList);
 
 const projectList = [];
+
+loadProjectsFromLocal();
+
+createDefaultIfProjectListEmtpy();
+// localStorage.setItem("projectList", []);
+
+function createDefaultIfProjectListEmtpy() {
+    if ( projectList.length == 0 ) {
+        createDefaultProject();
+    }
+}
+
+function saveProjectList() {
+    saveToLocal(projectList);
+}
 
 function addToList(project) {
     projectList.push(project);
@@ -38,9 +54,9 @@ function createDefaultProject() {
     const currentDate = format(new Date(), "y-M-d");
     const defatultToDo = createToDoItem("Default Task", "This is a sample description", currentDate, "This is a sample note");
     defaultProject.addItem(defatultToDo);
+    events.emit("projectCRUD");
 }
 
-createDefaultProject();
 loadProjectListPage(projectList);
 
 const nav = document.querySelector("nav");
@@ -78,6 +94,7 @@ main.addEventListener("submit", e => {
             addCheckListItem(form, projectList);
             break;
     }
+    events.emit("projectCRUD");
 })
 
 main.addEventListener("click", e => {
@@ -89,9 +106,11 @@ main.addEventListener("click", e => {
         switch (targetDataAction) {
             case "delete-project":
                 deleteProject(target, projectList);
+                events.emit("projectCRUD");
                 break;
             case "delete-task":
                 deleteTask(target, projectList);
+                events.emit("projectCRUD");
                 break;
             case "project-link":
                 findAndLoadPage(projectList, target);
@@ -107,12 +126,15 @@ main.addEventListener("click", e => {
                 break;
             case "delete-checklist-item":
                 deleteChecklistItem(target, projectList);
+                events.emit("projectCRUD");
                 break;
             case "status-toggle": 
                 toggleStatus(target, projectList);
+                events.emit("projectCRUD");
                 break;
             case "priority-toggle": 
                 priorityToggle(target, projectList);
+                events.emit("projectCRUD");
                 break;
         }
     }
@@ -123,5 +145,6 @@ main.addEventListener("change", e => {
 
     if ( target.nodeName === "INPUT" && target.type === "checkbox") {
         updateList(target, projectList);
+        events.emit("projectCRUD");
     }
 })
