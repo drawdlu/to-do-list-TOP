@@ -28,6 +28,8 @@ function createListItem(name, containerName) {
 }
 
 export function deleteProject(target, projectList) {
+    if ( !confirm("Are you sure you want to delete this project?") ) return;
+
     const projectName = getProjectName(target);
     const projectListNames = projectList.map( (project) => project.name );
     const projectIndex = projectListNames.indexOf(projectName);

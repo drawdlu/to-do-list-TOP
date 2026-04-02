@@ -100,6 +100,8 @@ export function addItemToPage(todo) {
 }
 
 export function deleteTask(target, projectList) {
+    if ( !confirm("Are you sure you want to delete this task?") ) return;
+    
     const container = getContainer(target);
     const projectName = getProjectName();
     const taskTitle = getTaskNameFromContainer(container);
