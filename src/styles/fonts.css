@@ -1,0 +1,9 @@
+@font-face {
+    font-family: "roboto";
+    src: url("../fonts/Roboto-VariableFont_wdth,wght.woff2") format("woff2");
+    font-style: normal;
+}
+
+:root {
+    font-family: "roboto", Arial, Helvetica, sans-serif, system-ui, -apple-system;
+}
