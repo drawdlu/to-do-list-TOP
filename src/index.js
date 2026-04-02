@@ -33,7 +33,6 @@ const projectList = [];
 loadProjectsFromLocal();
 
 createDefaultIfProjectListEmtpy();
-// localStorage.setItem("projectList", []);
 
 function createDefaultIfProjectListEmtpy() {
     if ( projectList.length == 0 ) {

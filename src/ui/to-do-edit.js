@@ -53,7 +53,7 @@ function populateForm(form, task) {
 
     title.value = task.title.value;
     description.value = task.description.value;
-    date.value = format(task.dueDate.value, "yyyy-MM-d");
+    date.value = format(task.dueDate.value, "yyyy-MM-dd");
     notes.value = task.notes.value;
 
     changeToEditButton(button);
