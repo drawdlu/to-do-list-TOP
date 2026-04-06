@@ -1,2 +1,99 @@
 @import url("styles/reset.css");
 @import url("styles/fonts.css");
+@import url("styles/colors.css");
+
+/* STRUCTURE */
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+aside {
+    overflow-y: auto;
+}
+
+div.content {
+    overflow-y: auto;
+}
+
+/* HEADER */
+
+header {
+    padding: 30px;
+    background-color: var(--dark-blue);
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 10px 10px 20px var(--dragon-orange);
+}
+
+header h1 {
+    padding-left: 40px;
+}
+
+/* NAVIGATION */
+
+aside {
+    padding: 30px;
+    background-color: var(--dragon-orange);
+    font-size: 1.2rem;
+}
+
+aside ul {
+    font-weight: bold;
+    list-style-type: none;
+}
+
+aside .projects li {
+    padding: .5rem 0;
+    font-weight: 400;
+    list-style-type: circle;
+}
+
+aside .projects li button {
+    padding: 5px 10px;
+    background-color: white;
+    border: 5px solid var(--lighter-blue);
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+aside .projects li button:hover {
+    cursor: pointer;
+    border-color: color-mix(in srgb, var(--lighter-blue), transparent 30%);
+}
+
+aside ul.projects {
+    margin: 1rem 0;
+}
+
+nav button[data-action="projects"] {
+    background-color: var(--pastel-yellow);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 5px 5px 15px var(--dark-blue);
+}
+
+nav button[data-action="projects"]:hover,
+nav button[data-action="create-project"]:hover {
+    cursor: pointer;
+    transform: translate(5px, -5px);
+}
+
+nav button[data-action="create-project"] {
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 5px 5px 15px var(--dark-blue);
+    background-color: var(--light-red);
+    color: white;
+}
