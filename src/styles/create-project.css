@@ -1,0 +1,39 @@
+.project-form {
+    padding: 8rem;
+    max-width: 70ch;
+}
+
+.project-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.project-form form label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 1rem;
+}
+
+.project-form form input {
+    width: 40ch;
+    margin: 1rem;
+    padding: .5ch;
+    border-radius: 10px;
+}
+
+.project-form form .buttons {
+    align-self: flex-end;
+}
+
+.project-form form button {
+    padding: .5ch 1ch;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: var(--pastel-yellow);
+    border-radius: 8px;
+}
+
+.project-form form button:hover {
+    cursor: pointer;
+}
