@@ -1,0 +1,52 @@
+.project-list {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    padding: 5rem;
+}
+
+.project-list ul {
+    list-style: none;
+    padding-left: 0;
+    width: 55ch;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-list ul li .project-card {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    border-radius: 5px;
+    align-items: center;
+}
+
+.project-list .project-card .name button {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: antiquewhite;
+    border-radius: 5px;
+    border: 3px solid var(--lighter-blue);
+    padding: 3px 6px;
+}
+
+.project-list .project-card .name button:hover {
+    cursor: pointer;
+    border: 3px solid color-mix(in srgb, var(--lighter-blue), transparent 30%);
+}
+
+.project-list .project-card:hover {
+    background-color: color-mix(in srgb, var(--lighter-blue), transparent 80%);
+}
+
+.project-list .project-card .buttons button {
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    background-color: color-mix(in srgb, var(--light-red), transparent 10%);
+}
+
+.project-list .project-card .buttons button:hover {
+    cursor: pointer;
+}
+
