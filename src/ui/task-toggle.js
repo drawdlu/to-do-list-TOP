@@ -39,6 +39,7 @@ function togglePriorityOnProjectPage(target, projectList) {
 
 function updatePriorityButton(button, value) {
     button.textContent = value;
+    button.className = value;
 }
 
 function toggleStatusOnProjectPage(target, projectList) {
@@ -46,6 +47,7 @@ function toggleStatusOnProjectPage(target, projectList) {
     task.toggle();
 
     updateStatusButton(target, task.completed);
+    updateContainerStatus(target.closest("div.todo-item"));
 }
 
 function toggleStatusOnTaskPage(target, projectList) {
@@ -53,6 +55,7 @@ function toggleStatusOnTaskPage(target, projectList) {
     task.toggle();
     
     updateStatusButton(target, task.completed);
+    updateContainerStatus(target.closest("div.todo-item"));
 }
 
 
@@ -75,5 +78,11 @@ function updateStatusButton(button, completed) {
         button.textContent = "Complete"
     } else {
         button.textContent = "Incomplete"
+    }
+}
+
+function updateContainerStatus(container) {
+    if (container) {
+        container.classList.toggle("complete");
     }
 }

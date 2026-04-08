@@ -10,7 +10,7 @@ export default function createForm() {
     const description = createTextAreaField("description", "Description: (required) ");
     const date = createInputFormField("date", "date", "Date (required): ");
     const notes = createTextAreaField("notes", "Notes: ");
-    const submitButton = createButtonField("create-to-do", "Create");
+    const submitButton = createButtonField("create-to-do", "Create Task");
 
     addRequired(title, description, date);
     setMinDate(date);

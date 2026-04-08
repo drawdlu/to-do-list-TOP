@@ -7,7 +7,7 @@ export function createProjectPage(project) {
     const projectContainer = createContainer("project-container");
     const titleHeading = createProjectHeading(project.name);
     const formDiv = createForm();
-    const list = createList("project-list", "todo-item", project.list, appendToList);
+    const list = createList("task-list", "todo-item", project.list, appendToList);
 
     addNameToForm(formDiv, project.name);
 
@@ -50,6 +50,7 @@ function createListItem(title, date, status, priority, containerName) {
     const buttons = createButtonField("delete-task", "Delete");
     const statusButton = createStatusButton(status);
     const priorityButton = createPriorityButton(priority);
+    addStatusToContainer(itemContainer, status);
 
     itemContainer.append(
         itemName,
@@ -64,8 +65,18 @@ function createListItem(title, date, status, priority, containerName) {
     return li;
 }
 
+function addStatusToContainer(container, status) {
+    if (status) {
+        container.classList.add("complete");
+    }
+}
+
 function createPriorityButton(value) {
-    return createButtonField("priority-toggle", value);
+    const priorityButton = createButtonField("priority-toggle", value);
+    const button = priorityButton.querySelector("button");
+    button.className = value;
+
+    return priorityButton;
 }
 
 function createStatusButton(completed) {
@@ -95,7 +106,7 @@ function createDueDateSpan() {
 }
 
 export function addItemToPage(todo) {
-    const ul = document.querySelector(".project-list ul");
+    const ul = document.querySelector(".task-list ul");
     appendToList(ul, todo, "todo-item")
 }
 
