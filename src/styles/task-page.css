@@ -120,3 +120,41 @@ del {
     cursor: pointer;
     background-color: color-mix(in srgb, var(--light-red), transparent 10%);
 }
+
+/* EDIT TASK FORM */
+
+.task-page .form form {
+    display: flex; 
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 60ch;
+}
+
+.task-page form .field {
+    display: flex;
+    justify-content: space-between;
+}
+
+.task-page form .field input[type="text"],
+.task-page form .field textarea {
+    min-width: 35ch;
+}
+
+.task-page form .buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.task-page form .buttons button[data-action="save-task-edit"] {
+    margin-top: 1rem;
+}
+
+.task-page form .buttons button {
+    background-color: color-mix(in srgb, var(--dark-blue), transparent 15%);
+    color: white;
+}
+
+.task-page form .buttons button:hover {
+    cursor: pointer;
+    transition-duration: .4s;
+}
