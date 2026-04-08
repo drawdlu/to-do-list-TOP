@@ -19,6 +19,7 @@
     padding: 5px 10px;
     border-radius: 5px;
     align-items: center;
+    transition-duration: .4s;
 }
 
 .project-list .project-card .name button {
@@ -28,15 +29,18 @@
     border-radius: 5px;
     border: 3px solid var(--lighter-blue);
     padding: 3px 6px;
+    transition-duration: .4s;
 }
 
 .project-list .project-card .name button:hover {
     cursor: pointer;
     border: 3px solid color-mix(in srgb, var(--lighter-blue), transparent 30%);
+    transition-duration: .4s;
 }
 
 .project-list .project-card:hover {
     background-color: color-mix(in srgb, var(--lighter-blue), transparent 80%);
+    transition-duration: .4s;
 }
 
 .project-list .project-card .buttons button {
@@ -44,9 +48,11 @@
     font-weight: bold;
     border-radius: 5px;
     background-color: color-mix(in srgb, var(--light-red), transparent 10%);
+    transition-duration: .4s;
 }
 
 .project-list .project-card .buttons button:hover {
     cursor: pointer;
+    transition-duration: .4s;
 }
 
