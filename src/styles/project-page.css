@@ -113,40 +113,48 @@
     transition-duration: .5s;
 }
 
-.project-container .task-list .todo-item button[data-action="status-toggle"] {
+.project-container .task-list .todo-item button[data-action="status-toggle"],
+.task-page .task-title button[data-action="status-toggle"] {
     border: solid 2px color-mix(in srgb, var(--light-red), transparent 10%);
+    background-color: color-mix(in srgb, var(--dragon-orange), transparent 50%);
     border-radius: 5px;
 }
 
-.project-container .task-list .todo-item button[data-action="status-toggle"]:hover {
+.project-container .task-list .todo-item button[data-action="status-toggle"]:hover,
+.task-page .task-title button[data-action="status-toggle"]:hover {
     border: solid 2px color-mix(in srgb, var(--light-red), transparent 30%);
     cursor: pointer;
     transition-duration: .3s;
 }
 
-.project-container .task-list .todo-item.complete button[data-action="status-toggle"] {
-    border-color: color-mix(in srgb, var(--dark-blue), transparent 30%)
+.project-container .task-list .todo-item.complete button[data-action="status-toggle"],
+.task-page .task-details.complete .task-title button[data-action="status-toggle"] {
+    border-color: color-mix(in srgb, var(--dark-blue), transparent 30%);
+    background-color: color-mix(in srgb, var(--lighter-blue), transparent 80%);
 }
 
-.project-container .task-list .todo-item button[data-action="priority-toggle"] {
+button[data-action="priority-toggle"] {
     border-radius: 3px;
 }
 
-.project-container .task-list .todo-item button[data-action="priority-toggle"]:hover {
+button[data-action="priority-toggle"]:hover {
     cursor: pointer;
 }
 
-.project-container .task-list .todo-item button.low {
+.project-container .task-list .todo-item button.low,
+.task-page .task-details  button.low{
     background-color: color-mix(in srgb, var(--pastel-yellow), transparent 20%);
     transition-duration: .5s;
 }
 
-.project-container .task-list .todo-item button.medium {
+.project-container .task-list .todo-item button.medium,
+.task-page .task-details  button.medium {
     background-color: color-mix(in srgb, var(--dragon-orange), transparent 20%);
     transition-duration: .5s;
 }
 
-.project-container .task-list .todo-item button.high {
+.project-container .task-list .todo-item button.high,
+.task-page .task-details  button.high {
     background-color: color-mix(in srgb, var(--light-red), transparent 20%);
     transition-duration: .5s;
 }

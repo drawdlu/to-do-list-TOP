@@ -18,6 +18,7 @@ function createTaskData(task, project) {
     const taskNotes = createTaskNotes(task);
     const checkListForm = createChecklistForm(task);
     const checkList = createList("checklist", "checklist-item", task.checklist.values, appendToList);
+    addStatusToContainer(taskDetails, task.completed);
 
     taskDetails.append(
         taskTitle,
@@ -34,6 +35,12 @@ function createTaskData(task, project) {
     )
 
     return container;
+}
+
+function addStatusToContainer(container, completed) {
+    if (completed) {
+        container.classList.add("complete");
+    }
 }
 
 function createTaskStatusButton(task) {
@@ -63,10 +70,15 @@ function createTaskTitle(task) {
     const taskStatusButton = createTaskStatusButton(task);
     const taskPriorityButton = createButtonField("priority-toggle", task.getPriority());
     const editButton = createButton("edit-task", "Edit");
+    addPriorityToButtonClass(taskPriorityButton.querySelector("button"), task.getPriority());
 
     container.append(header, taskStatusButton, taskPriorityButton, editButton);
 
     return container;
+}
+
+function addPriorityToButtonClass(button, priority) {
+    button.classList.add(priority);
 }
 
 function createTaskDueDate(task) {
@@ -137,9 +149,9 @@ function insertItemAndStatus(item, itemContainer) {
 
         del.textContent = item.value
         del.prepend(checkbox)
-        del.append(button);
         
         itemContainer.append(del);
+        itemContainer.append(button);
     } else {
         itemContainer.textContent = item.value;
         itemContainer.prepend(checkbox);

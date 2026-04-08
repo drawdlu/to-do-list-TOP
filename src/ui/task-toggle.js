@@ -55,7 +55,7 @@ function toggleStatusOnTaskPage(target, projectList) {
     task.toggle();
     
     updateStatusButton(target, task.completed);
-    updateContainerStatus(target.closest("div.todo-item"));
+    updateContainerStatus(target.closest("div.task-details"));
 }
 
 

@@ -1,0 +1,122 @@
+.task-page {
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.task-page .task-project-name button {
+    padding: 5px 10px;
+    border: none;
+    background-color: color-mix(in srgb, var(--lighter-blue), transparent 70%);
+    transition-duration: .3s;
+    border-radius: 5px;
+}
+
+.task-page .task-project-name button:hover {
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--lighter-blue), transparent 50%);
+    transition-duration: .3s;
+}
+
+.task-page .task-title {
+    display: flex;
+    gap: 1rem;
+}
+
+.task-page .task-title button[data-action="edit-task"] {
+    background-color: var(--pastel-yellow);
+    border-radius: 5px;
+    transition-duration: .3s;
+}
+
+.task-page .task-title button[data-action="edit-task"]:hover {
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--pastel-yellow), transparent 40%);
+    transition-duration: .3s;
+}
+
+.task-page .task-details .task-notes {
+    padding: 1rem 0;
+    margin: 1rem 0;
+}
+
+.task-page .task-details .task-notes h4 {
+    margin-bottom: 1ch;
+}
+
+.task-page .task-details .task-due-date {
+    margin-top: 1ch;
+    padding: 1ch 0;
+}
+
+.task-page .task-details .task-description {
+    padding: 1ch 0;
+}
+
+.task-page .task-details .task-due-date, 
+.task-page .task-details .task-description,
+.task-page .task-details .task-notes {
+    padding-left: 3ch;
+    transition-duration: .2s;
+}
+
+.task-page .task-details .task-due-date:hover,
+.task-page .task-details .task-description:hover,
+.task-page .task-details .task-notes:hover {
+    background-color: antiquewhite;
+    transition-duration: .4s;
+    cursor: default;
+}
+
+.task-page .task-details .checklist-form form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.task-page .task-details .checklist-form form input {
+    margin-left: .3rem;
+    width: 40ch;
+}
+
+.task-page .task-details .checklist-form form button {
+    background-color: var(--dark-blue);
+    color: white;
+    padding: .5ch 1ch;
+    transition-duration: .5s;
+}
+
+.task-page .task-details .checklist-form form button:hover {
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--dark-blue), transparent 15%);
+    transition-duration: .5s;
+}
+
+.task-page .task-details .checklist ul {
+    list-style-type: none;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1ch;
+}
+
+.task-page .task-details .checklist ul .checklist-item,
+del {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+.task-page .task-details .checklist ul .checklist-item button {
+    background-color: var(--light-red);
+    color: white;
+    font-size: .8rem;
+    border-radius: 3px;
+}
+
+.task-page .task-details .checklist ul .checklist-item button:hover {
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--light-red), transparent 10%);
+}
