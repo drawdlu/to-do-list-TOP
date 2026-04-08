@@ -33,6 +33,6 @@ function changeInput(input, projectName) {
 }
 
 function changeButton(button) {
-    button.textContent = "Edit Name";
+    button.textContent = "Save Edit";
     button.dataset.action = "save-project-edit";
 }
