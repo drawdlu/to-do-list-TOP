@@ -44,18 +44,37 @@ function updatePriorityButton(button, value) {
 
 function toggleStatusOnProjectPage(target, projectList) {
     const task = getTaskFromProjectPage(target, projectList);
-    task.toggle();
 
-    updateStatusButton(target, task.completed);
-    updateContainerStatus(target.closest("div.todo-item"));
+    if ( allChecklistItemsFinished(task) || task.completed ) {
+        task.toggle();
+        updateStatusButton(target, task.completed);
+        updateContainerStatus(target.closest("div.todo-item"));
+    } else {
+        alertPendingChecklistItems();
+    }
 }
 
 function toggleStatusOnTaskPage(target, projectList) {
     const task = getTaskFromTaskPage(projectList);
-    task.toggle();
-    
-    updateStatusButton(target, task.completed);
-    updateContainerStatus(target.closest("div.task-details"));
+
+    if ( allChecklistItemsFinished(task) || task.completed ) {
+        task.toggle();
+        updateStatusButton(target, task.completed);
+        updateContainerStatus(target.closest("div.task-details"));
+    } else {
+        alertPendingChecklistItems();
+    }
+}
+
+function alertPendingChecklistItems() {
+    alert("You still have pending checklist items on this task.")
+}
+
+function allChecklistItemsFinished(task) {
+    const checklistItems = task.checklist.values;
+    const finished = checklistItems.every( item => item.completed );
+
+    return finished
 }
 
 
